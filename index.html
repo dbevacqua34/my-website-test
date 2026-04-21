@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dario — Personal Site</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0d0d12;
+      --surface:   #13131c;
+      --border:    #1e1e2e;
+      --purple:    #a855f7;
+      --purple-dim:#7c3aed;
+      --purple-glow: rgba(168, 85, 247, 0.18);
+      --text:      #e2e2f0;
+      --muted:     #8888aa;
+      --white:     #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 6vw;
+      background: rgba(13, 13, 18, 0.75);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--purple); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--purple); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 8rem 6vw 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* radial glow behind hero text */
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: 35%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--purple-glow);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      color: var(--purple);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1.8rem;
+    }
+
+    #hero h1 {
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      color: var(--white);
+      max-width: 800px;
+      margin-bottom: 1.4rem;
+    }
+
+    #hero h1 .accent { color: var(--purple); }
+
+    #hero p {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 2.6rem;
+    }
+
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--purple);
+      color: var(--white);
+      box-shadow: 0 0 24px rgba(168, 85, 247, 0.35);
+    }
+    .btn-primary:hover {
+      background: #b86ef9;
+      transform: translateY(-2px);
+      box-shadow: 0 0 36px rgba(168, 85, 247, 0.5);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--purple);
+      color: var(--purple);
+      transform: translateY(-2px);
+    }
+
+    /* scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+
+    .scroll-hint svg { opacity: 0.5; }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 6rem 6vw; }
+
+    .section-label {
+      display: inline-block;
+      color: var(--purple);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.5px;
+      margin-bottom: 1.2rem;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+    }
+
+    .about-text p:last-child { margin-bottom: 0; }
+
+    .about-text strong { color: var(--text); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .skill-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem 1.4rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .skill-card:hover {
+      border-color: var(--purple-dim);
+      box-shadow: 0 0 16px var(--purple-glow);
+    }
+
+    .skill-card .icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .skill-card h4 { font-size: 0.9rem; font-weight: 700; color: var(--white); margin-bottom: 0.2rem; }
+    .skill-card p  { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+
+    /* ── CONTACT ── */
+    #contact { max-width: 700px; margin: 0 auto; text-align: center; }
+
+    #contact .section-title { margin-bottom: 0.8rem; }
+    #contact > p { color: var(--muted); font-size: 1.05rem; margin-bottom: 2.4rem; }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.3rem;
+      text-align: left;
+      transition: border-color 0.2s;
+    }
+    .contact-row:hover { border-color: var(--purple-dim); }
+
+    .contact-row .ci {
+      width: 40px; height: 40px;
+      background: var(--purple-glow);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: 8px;
+      display: grid; place-items: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-row .cl { display: flex; flex-direction: column; }
+    .contact-row .cl span:first-child { font-size: 0.75rem; color: var(--muted); }
+    .contact-row .cl a,
+    .contact-row .cl span:last-child {
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .contact-row .cl a:hover { color: var(--purple); }
+
+    .contact-card .btn { align-self: center; margin-top: 0.4rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 6vw;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    footer span { color: var(--purple); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      .about-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      nav ul { gap: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">D<span>.</span></div>
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-badge">&#128075; Welcome to my corner of the web</div>
+    <h1>Hey, I'm <span class="accent">Dario</span>.<br>I build things for the web.</h1>
+    <p>Developer, designer, and perpetual learner. I love crafting clean interfaces and bringing ideas to life through code.</p>
+    <div class="btn-group">
+      <a href="#about" class="btn btn-primary">About Me</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+    <div class="scroll-hint">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+      Scroll
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-inner">
+      <div class="about-text">
+        <div class="section-label">About Me</div>
+        <h2 class="section-title">A bit about<br>who I am</h2>
+        <p>
+          I'm <strong>Dario</strong>, a passionate developer based in Europe with a love for clean design and elegant code.
+          I spend my days building web experiences and my nights exploring new technologies.
+        </p>
+        <p>
+          When I'm not coding, you'll find me hiking mountain trails, obsessing over specialty coffee,
+          or deep-diving into a good sci-fi novel.
+        </p>
+        <p>
+          I believe the best software is <strong>simple, fast, and human</strong>. That philosophy guides
+          everything I build.
+        </p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="icon">&#127760;</div>
+          <h4>Web Development</h4>
+          <p>HTML, CSS, JavaScript — pixel-perfect across every browser.</p>
+        </div>
+        <div class="skill-card">
+          <div class="icon">&#9881;&#65039;</div>
+          <h4>Backend</h4>
+          <p>APIs, databases, and server-side logic that scale.</p>
+        </div>
+        <div class="skill-card">
+          <div class="icon">&#127912;</div>
+          <h4>UI / UX Design</h4>
+          <p>Interfaces that feel intuitive and look beautiful.</p>
+        </div>
+        <div class="skill-card">
+          <div class="icon">&#128640;</div>
+          <h4>Always Learning</h4>
+          <p>Keeping up with the latest in tech, tools, and trends.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">Let's talk</h2>
+    <p>Have a project in mind or just want to say hello? My inbox is always open.</p>
+
+    <div class="contact-card">
+      <div class="contact-row">
+        <div class="ci">&#9993;&#65039;</div>
+        <div class="cl">
+          <span>Email</span>
+          <a href="mailto:hello@dario.dev">hello@dario.dev</a>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="ci">&#128205;</div>
+        <div class="cl">
+          <span>Location</span>
+          <span>Europe — Remote friendly</span>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="ci">&#128336;</div>
+        <div class="cl">
+          <span>Availability</span>
+          <span>Open to new opportunities</span>
+        </div>
+      </div>
+      <a href="mailto:hello@dario.dev" class="btn btn-primary">Send me a message</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Designed &amp; built by <span>Dario</span> &mdash; &copy; 2026</p>
+  </footer>
+
+</body>
+</html>
